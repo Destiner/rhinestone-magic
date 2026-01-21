@@ -1,0 +1,28 @@
+{
+  "name": "magic",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "vite": "^7.3.1",
+    "vite-plugin-mkcert": "^1.17.9"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@rhinestone/sdk": "^1.2.3",
+    "@types/react": "^19.2.9",
+    "@types/react-dom": "^19.2.3",
+    "magic-sdk": "^33.1.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "viem": "^2.44.4"
+  }
+}
