@@ -2,6 +2,8 @@ import { useState, useCallback } from 'react';
 import { useMagic } from './MagicProvider';
 import { RhinestoneSDK, walletClientToAccount } from '@rhinestone/sdk';
 import { createWalletClient, custom } from 'viem';
+import { toAccount } from 'viem/accounts';
+import type { SignableMessage, TypedDataDefinition } from 'viem';
 
 // Magic RPC requires BigInts as decimal strings
 function serializeBigInts(obj: unknown): unknown {
@@ -36,15 +38,22 @@ export function useMagicWallet() {
         transport: custom(magic.rpcProvider as any),
       });
 
-      const baseAccount = walletClientToAccount(walletClient);
+      const wrappedWalletClient = walletClientToAccount(walletClient);
 
-      // Wrap account to serialize BigInts for Magic RPC compatibility
-      const account = {
-        ...baseAccount,
-        signTypedData: async (typedData: Parameters<typeof baseAccount.signTypedData>[0]) => {
-          return baseAccount.signTypedData(serializeBigInts(typedData) as typeof typedData);
+      // Use toAccount to create a proper viem account with BigInt serialization for Magic
+      const account = toAccount({
+        address: wrappedWalletClient.address,
+        async signMessage({ message }: { message: SignableMessage }) {
+          return wrappedWalletClient.signMessage({ message });
         },
-      };
+        async signTransaction(transaction: any) {
+          return wrappedWalletClient.signTransaction(transaction);
+        },
+        async signTypedData(typedData: TypedDataDefinition<any, any>) {
+          const serialized = serializeBigInts(typedData);
+          return wrappedWalletClient.signTypedData(serialized as any);
+        },
+      });
 
       const rhinestone = new RhinestoneSDK({
         apiKey: import.meta.env.VITE_RHINESTONE_API_KEY,
