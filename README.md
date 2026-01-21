@@ -1,15 +1,21 @@
-# magic
+# Magic x Rhinestone Demo
 
-To install dependencies:
+Demo showing Magic wallet integration with Rhinestone SDK for cross-chain intents.
+
+## Setup
 
 ```bash
 bun install
 ```
 
-To run:
-
-```bash
-bun run index.ts
+Create `.env`:
+```
+VITE_MAGIC_API_KEY=your_magic_api_key
+VITE_RHINESTONE_API_KEY=your_rhinestone_api_key
 ```
 
-This project was created using `bun init` in bun v1.3.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Run
+
+```bash
+bun run dev
+```
