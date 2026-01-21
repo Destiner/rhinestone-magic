@@ -17,16 +17,11 @@ function MagicWalletDashboard() {
 
     setLoginLoading(true);
     try {
-      // Login with Magic
       await magic.auth.loginWithEmailOTP({ email });
-
-      // Get the user's address after login
       const accounts = await magic.rpcProvider.request({ method: 'eth_accounts' }) as string[];
       if (accounts[0]) {
         await initializeRhinestoneAccount(accounts[0]);
       }
-    } catch (error) {
-      console.error('Login failed:', error);
     } finally {
       setLoginLoading(false);
     }
